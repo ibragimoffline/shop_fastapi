@@ -18,7 +18,7 @@ if config.config_file_name is not None:
 from database import Base
 
 from users.models import User
-from shop.models import ProductCategory, Brand, Product, CartItem, Order, OrderItem, Payment, ProductReview
+from shop.models import ProductCategory, Brand, Product, ProductImage, CartItem, Order, OrderItem, Payment, Comment, SavedProduct
 
 target_metadata = Base.metadata
 
