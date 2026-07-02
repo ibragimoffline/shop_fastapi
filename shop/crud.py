@@ -44,8 +44,34 @@ def create_comment(db: Session, comment: CommentCreate):
     return new_comment
 
 
-def get_comments(db: Session):
-    return db.query(Comment).all()
+def get_comments(
+    db: Session,
+    skip: int = 0,
+    limit: int = 100,
+    search: str | None = None,
+    product_id: int | None = None,
+    user_id: int | None = None,
+    is_active: bool | None = None,
+    rating: int | None = None
+):
+    query = db.query(Comment)
+
+    if search:
+        query = query.filter(Comment.text.ilike(f"%{search.strip()}%"))
+
+    if product_id is not None:
+        query = query.filter(Comment.product_id == product_id)
+
+    if user_id is not None:
+        query = query.filter(Comment.user_id == user_id)
+
+    if is_active is not None:
+        query = query.filter(Comment.is_active == is_active)
+
+    if rating is not None:
+        query = query.filter(Comment.rating == rating)
+
+    return query.offset(skip).limit(limit).all()
 
 
 def get_comment_by_id(db: Session, comment_id: int):
@@ -170,8 +196,22 @@ def create_saved_product(db: Session, saved: SavedProductCreate):
     return new_saved_product
 
 
-def get_saved_products(db: Session):
-    return db.query(SavedProduct).all()
+def get_saved_products(
+    db: Session,
+    skip: int = 0,
+    limit: int = 100,
+    user_id: int | None = None,
+    product_id: int | None = None
+):
+    query = db.query(SavedProduct)
+
+    if user_id is not None:
+        query = query.filter(SavedProduct.user_id == user_id)
+
+    if product_id is not None:
+        query = query.filter(SavedProduct.product_id == product_id)
+
+    return query.offset(skip).limit(limit).all()
 
 
 def get_saved_product_by_id(db: Session, saved_id: int):
